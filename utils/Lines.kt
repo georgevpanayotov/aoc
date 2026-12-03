@@ -17,7 +17,7 @@ object Lines : Iterator<String> {
 
     private fun ensureLine() {
         if (line == null) {
-            line = readLine()
+            line = readlnOrNull()
         }
     }
 }

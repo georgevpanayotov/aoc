@@ -19,7 +19,7 @@ object Scanners : Iterator<Scanner> {
 
     private fun ensureLine() {
         if (line == null) {
-            line = readLine()?.let(::Scanner)
+            line = readlnOrNull()?.let(::Scanner)
         }
     }
 }
