@@ -12,7 +12,7 @@ compyear() {
 
     if [[ -e $matching_year ]]; then
         local last_word=$words[$#words]
-        find $matching_year -maxdepth 1 -type d | grep '^.*\/day\(\d\+.\d\+\)$' | sed -E 's/^.*day([0-9]+)\.[0-9]+$/\1/' | while read i; do
+        find $matching_year -maxdepth 1 -type d | grep '^.*\/day\([[:digit:]]\+.[[:digit:]]\+\)$' | sed -E 's/^.*day([0-9]+)\.[0-9]+$/\1/' | while read i; do
             # We only init the first part of the day's puzzle so ditch the ".2" suffix.
             # Part2 will be handled by the p2.sh script.
             local new_day=$(( i + 1 ))
@@ -28,7 +28,7 @@ compyear() {
 if [[ "$PWD" == "$AOC_PATH" ]]; then
     # In the root path we match the years we might be doing.
     local -a years
-    find . -maxdepth 1 -type d | grep '^\.\/aoc\(\d\+\)$' | sed -E 's/^.*aoc([0-9]+).*$/\1/' | while read i; do
+    find . -maxdepth 1 -type d | grep '^\.\/aoc\([[:digit:]]\+\)$' | sed -E 's/^.*aoc([0-9]+).*$/\1/' | while read i; do
         years+=aoc$i
         # Include +1 because we might be starting a new year. Init.sh will create any dirs it needs.
         years+=aoc$((i + 1))
